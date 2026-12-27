@@ -1,4 +1,14 @@
-# Sweet Time EQ
+# <div align="center">
+  <a href="https://sweettime.site">
+    <img src="logo.png" alt="Logo do Sweet Time EQ" width="128">
+  </a>
+
+  <h1>Sweet Time EQ</h1>
+
+  <a href="https://sweettime.site">
+    <img src="https://img.shields.io/badge/Abrir-sweettime.site-8ecae6?style=for-the-badge" alt="Abrir sweettime.site">
+  </a>
+</div>
 
 Sweet Time EQ é um equalizador modular um pouco mais inteligente do que os demais, com interface inspirada na estética visual do álbum *Nurture*, de Porter Robinson.
 
