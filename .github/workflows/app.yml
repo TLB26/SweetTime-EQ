@@ -1,0 +1,18 @@
+name: app do Windows
+on:
+  workflow_dispatch:
+  push:
+    paths: ['app/**', '.github/workflows/app.yml']
+jobs:
+  instalador:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm test
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with: { name: SweetTime-Setup, path: app/dist/SweetTime-Setup.exe }
