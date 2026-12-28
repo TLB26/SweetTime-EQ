@@ -27,7 +27,9 @@ const LINHA = 'Include: sweettime.txt';
 function aplicaAPO(pasta, estado) {
   if (!pasta || !fs.existsSync(pasta)) return 'ausente';
   try {
-    fs.writeFileSync(path.join(pasta, 'sweettime.txt'), textoAPO(estado));
+    const alvo = path.join(pasta, 'sweettime.txt'), texto = textoAPO(estado);
+    // regravar o mesmo texto faria o APO recarregar à toa
+    if (!fs.existsSync(alvo) || fs.readFileSync(alvo, 'utf8') !== texto) fs.writeFileSync(alvo, texto);
     const cfg = path.join(pasta, 'config.txt'), copia = path.join(pasta, 'config.antes-do-sweettime.txt');
     // latin1 lê e grava byte a byte: não estraga acentos do arquivo original
     const ler = f => (fs.existsSync(f) ? fs.readFileSync(f, 'latin1') : '');
@@ -59,7 +61,7 @@ function servidor(pegar, gravar, porta = PORTA) {
     if (req.url !== '/estado') { res.writeHead(404); return res.end(); }
     if (req.method !== 'POST') return responde();
     let corpo = '';
-    req.on('data', d => { corpo += d; if (corpo.length > 20000) req.destroy(); });
+    req.on('data', d => { corpo += d; if (corpo.length > 1000000) req.destroy(); });
     req.on('end', () => { try { gravar(JSON.parse(corpo)); } catch (e) {} responde(); });
   }).listen(porta, '127.0.0.1');
 }
