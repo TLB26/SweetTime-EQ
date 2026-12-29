@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const N = require('./nucleo');
 const SITE = 'https://sweettime.site';
 const CHAVES_PERFIL = ['alvos', 'meus', 'livre', 'carater', 'ultima', 'fone', 'modo', 'noite'];
-let estado = { ligado: true, eq: null, protege: false, fora: [] }, conf = { inicio: false, abrirEm: 'app', leve: true, pronto: false }, perfil = {};
+let estado = { ligado: true, eq: null, protege: false, fora: [] }, conf = { inicio: false, abrirEm: 'app', leve: true, vulkan: true, pronto: false }, perfil = {};
 let janela = null, bandeja = null, apo = 'ausente', giro = null, pintado = null, espera = null, pasta;
 
 // tudo fica em Documentos\SweetTime\settings
@@ -12,6 +12,16 @@ const le = n => { try { return JSON.parse(fs.readFileSync(path.join(dir(), n), '
 function salva(n, d) { try { fs.mkdirSync(dir(), { recursive: true }); fs.writeFileSync(path.join(dir(), n), JSON.stringify(d, null, 2)); } catch (e) {} }
 Object.assign(conf, le('app.json')); Object.assign(estado, le('equalizador.json')); Object.assign(perfil, le('curvas.json'));
 if (conf.leve) app.commandLine.appendSwitch('force-prefers-reduced-motion');
+// Vulkan com o vsync padrão do Chromium (segue a taxa do monitor)
+if (conf.vulkan) {
+  app.commandLine.appendSwitch('use-angle', 'vulkan');
+  app.commandLine.appendSwitch('enable-features', 'Vulkan,VulkanFromANGLE,DefaultANGLEVulkan');
+}
+// se a placa de vídeo não aguentar o Vulkan, volta sozinho ao padrão
+app.on('child-process-gone', (e, d) => {
+  if (d.type !== 'GPU' || d.reason === 'clean-exit' || !conf.vulkan) return;
+  conf.vulkan = false; salva('app.json', conf); app.relaunch(); app.exit();
+});
 
 function pastaAPO() {
   if (process.env.SWEETTIME_APO) return process.env.SWEETTIME_APO;
@@ -77,6 +87,8 @@ function icone() {
     { label: 'Equalização ligada', type: 'checkbox', checked: estado.ligado, click: alterna },
     { label: 'Modo leve (sem animações)', type: 'checkbox', checked: conf.leve,
       click: () => { conf.leve = !conf.leve; salva('app.json', conf); app.relaunch(); app.quit(); } },
+    { label: 'Usar Vulkan', type: 'checkbox', checked: conf.vulkan,
+      click: () => { conf.vulkan = !conf.vulkan; salva('app.json', conf); app.relaunch(); app.quit(); } },
     { label: 'Pasta das configurações', click: () => shell.openPath(dir()) },
     { type: 'separator' }, { label: 'Sair', click: () => app.quit() }]));
 }

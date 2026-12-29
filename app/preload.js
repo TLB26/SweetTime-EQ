@@ -7,4 +7,8 @@ window.addEventListener('message', e => {
   if (e.data.sweetSite === 'gravar') ipcRenderer.send('gravar', e.data.dados);
 });
 ipcRenderer.on('estado', (_, dados) => envia(dados));
-window.addEventListener('DOMContentLoaded', () => ipcRenderer.invoke('estado').then(envia));
+window.addEventListener('DOMContentLoaded', () => ipcRenderer.invoke('estado').then(d => {
+  document.documentElement.dataset.app = '1';
+  if (d.app.leve) document.documentElement.dataset.leve = '1';
+  envia(d);
+}));
