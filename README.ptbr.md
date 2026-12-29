@@ -8,6 +8,9 @@
   <a href="https://sweettime.site">
     <img src="https://img.shields.io/badge/Abrir-sweettime.site-8ecae6?style=for-the-badge" alt="Abrir sweettime.site">
   </a>
+  <a href="README.en.md">
+    <img src="https://img.shields.io/badge/Read in-English-8ecae6?style=for-the-badge" alt="Read in English">
+  </a>
 </div>
 
 Sweet Time é um equalizador um pouco mais inteligente do que os demais, com interface inspirada na estética visual do álbum *Nurture*, de Porter Robinson.
@@ -45,7 +48,7 @@ Mede a resposta do fone em 240 pontos, compara com a curva-alvo escolhida e calc
 
 ### Limites
 
-- A unidade medida pode ser diferente da sua. Além disso, o encaixe e [o ouvido de cada pessoa mudam principalmente os agudos](https://youtu.be/fwRmm7MDPiU?si=WVn2FQi4_tTZPBSZ).
+- A unidade medida pode ser diferente da sua. Além disso, o encaixe e [o ouvido de cada pessoa mudam os agudos](https://youtu.be/fwRmm7MDPiU?si=WVn2FQi4_tTZPBSZ).
 - EQ não elimina distorção nem cria grave que o driver não entrega.
 - A força da correção é uma escolha de projeto, não um número tirado de estudo - o intuito é levar qualquer fone catalogado ao seu gosto, de forma modular.
-- O ajuste foi conferido por ouvido, em um número limitado de fones e alto-falantes - não é garantido que o seu fone de 0.5$ soe melhor.
+- O ajuste foi conferido por ouvido, em um número limitado de fones e alto-falantes - não é garantido que o seu fone de 5R$ soe melhor.
