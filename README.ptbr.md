@@ -8,7 +8,7 @@
   <a href="https://sweettime.site">
     <img src="https://img.shields.io/badge/Abrir-sweettime.site-8ecae6?style=for-the-badge" alt="Abrir sweettime.site">
   </a>
-  <a href="README.en.md">
+  <a href="README.md">
     <img src="https://img.shields.io/badge/Read in-English-8ecae6?style=for-the-badge" alt="Read in English">
   </a>
 </div>
